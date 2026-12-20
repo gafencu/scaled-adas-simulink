@@ -1,0 +1,39 @@
+Frozen configuration used for the recorded runs - 10 Dec 2026, model saved 15:29
+Model file: ADAS_Model_FINAL_2026_12_10.slx  (fixed step 1/15 s, pacing on, ShowDashboard 0)
+
+Controller block
+  NEUTRAL 1500 us, CRUISE 1590 us, THR_MAX 1594 us, THR_STEP 3 us/step (bleeds -1 us/step once rolling)
+  stall detection: mean front range change < 0.03 m for 6 steps
+  CURVE_K 0.05 (throttle above neutral reduced by 5 % at full lock)
+  steering: SMIN 1100, SMAX 1900, SSIGN -1, MAXDEG 28.8 deg, KP 0.7, TAU 0.08 s, rate limit 150 deg/s
+  LiDAR: OFFSET 0 deg, front FOV 160 deg, MAXR 3.0 m
+  AEB STOPD 0.25 m (above RPLIDAR A1 min range 0.15 m), ACC ramp from SAFED 0.60 m
+  TSR: HOLD 45 steps (3 s), COOL 90 steps (6 s)
+Planning block: pure pursuit, Ld 0.50 m (from rear axle), wheelbase 0.275 m
+Perception_Worker: YOLOX cones thr 0.40, COCO stop sign thr 0.5 + area >= 1 % of frame,
+  LiDAR offset 0 deg, lidar_x 0.070 m (measured), clusters <= 0.16 m wide within 1.8 m,
+  tracker MATCH_R 0.35 m, TIMEOUT 0.8 s, EMA ALPHA 0.7 (was 0.4), IMU yaw compensation, 10 Hz
+ESC: wheels start at ~1590 us on the stand
+Network: iPhone hotspot 5 GHz (ch 44), Windows WLAN autoconfig off, Pi wlan0 power_save off
+
+CHANGES AFTER THE LKA SERIES (lka_run06-21 used the values above):
+  18:4x  Simulink: sensor_msgs/LaserScan max array size 128 -> 1080 (Variable Size Messages);
+         before this the Controller saw only scan points 1-128 (-180..-137 deg, behind the car)
+  18:50  Perception_Worker / View_Cones: LiDAR cone cluster max width LID_MAXW 0.16 -> 0.03 m
+  19:05  Perception_Worker: stop-sign confidence threshold 0.5 -> 0.10, flag only after 2 consecutive
+         detections (area filter >= 1 % of the image unchanged). Measured score of the 150 mm sign at ~1.5 m: 0.15
+  ~19:10 Controller: AEB/ACC use only LiDAR points in a +-0.13 m corridor ahead (CORR), distance = x ahead;
+         follow-the-gap sign fixed (gapDeg = rad2deg(tgt), was SSIGN*...); COOL 90 -> 180 steps (12 s); HOLD 45 (3 s)
+  ~19:15 Perception_Worker: STOP_AREA_FRAC 0.01 -> 0.006 (stops ~1 m before the 150 mm sign), STOP_HITS 1 (single frame)
+  20:00  Perception_Worker / View_Cones: FASTDDS_BUILTIN_TRANSPORTS=UDPv4 (avoid Fast DDS shared-memory lock hangs)
+  ~21:00 Controller for the AEB/TSR/ACC runs (tsraeb_run2-5, acc_run01-04): CRUISE 1560, THR_MAX 1564
+         (lane-keeping runs: CRUISE 1590, THR_MAX 1593). Model file saved 21:08.
+  11 Dec 15:59  model saved with THR_MAX 1590 (CRUISE 1560 unchanged). Model file renamed ADAS_Model_FINAL_2026_12_10.slx ->
+                ADAS_Model_Final.slx; final software collected in Disertatie/ADAS_Final.
+  11 Dec, fail-safe tests: the saved model had THR_MAX 1595 (the LiDAR-dropout test without the stale-scan stop held
+                1595 us). Final value THR_MAX 1590, as in the supplementary model and block code.
+  11 Dec ~17:20 Controller: stale-scan check added (neutral if the /scan time stamp has not changed for 8 cycles = 0.53 s).
+                LiDAR driver does not recover after a USB replug (port re-enumerated) -> Raspberry Pi reboot required.
+
+2026-12-11 18:15  Eval_Clean_mAP run: clean subset 411 imgs, boundary AP 0.639 (all 463: 0.583). Perception_Eval STOP_THRESH 0.5 -> 0.10 (= Perception_Worker).
+2026-12-11 19:30  Perception_Eval done: valid static 18:59-19:01, rotate 19:03-19:05 (files tagged static). 19:14+ runs invalid (link). Tracker gate 0.35 m merges cones <0.35 m apart
