@@ -1,0 +1,14 @@
+Failsafe and sensor-dropout tests, 11 Dec 2026 (vehicle on a stand, wheels free; ADAS_Model_Final)
+Link loss (laptop Zenoh bridge closed while driving), 3 trials: drive stopped in 3/3.
+  Stop 0.50 s and 0.60 s after the last received command (audio-aligned video); Pi watchdog 0.5 s, checked at 50 Hz.
+  No automatic re-arm lock: on reconnection the vehicle drives again if EnableMotion = 1.
+EnableMotion = 0: motor stops within one control step (15 ms after the command in the recording).
+Arduino USB unplugged: drive stops immediately (Arduino 500 ms serial failsafe / power loss); on reconnection the
+  Arduino resets and the Pi forwarder must be restarted (serial I/O error).
+LiDAR unplugged, before the fix: Simulink kept the last LaserScan (Subscribe block holds the last message);
+  throttle held at the stall-assist limit 1595 us for the whole 74 s without scans.
+LiDAR unplugged, after the fix (scan time-stamp check, stop after 8 control steps = 0.53 s without a new scan):
+  wheels stopped immediately (video; bag not readable because it was not closed before the Pi reboot).
+  Re-plugging the LiDAR requires a reboot of the Raspberry Pi (USB re-enumeration; driver does not recover).
+Camera covered for ~10 s while driving: cone list 6 -> 3 cones (1 blue, 2 yellow, kept by LiDAR-observed tracks),
+  steering command changed by < 1 deg, drive continued; full cone list restored on uncovering.

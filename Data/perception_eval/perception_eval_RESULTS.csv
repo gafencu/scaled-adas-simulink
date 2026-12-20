@@ -1,0 +1,17 @@
+file,test,mode,valid,cones,new_frame_fps,detect_rate,pos_RMSE_cm,pos_SD_cm,tracks_wrong_pct,missing_pct,duplicate_pct,note
+perception_static_cam_184932.mat,static 6-cone layout,cam,timing only,6,7.88,,,,,,,cones 18-28 cm apart merged by 0.35 m gate -> 3 tracks
+perception_static_cam_lidar_185040.mat,static 6-cone layout,cam_lidar,timing only,6,7.87,,,,,,,same
+perception_static_cam_lidar_imu_185154.mat,static 6-cone layout,cam_lidar_imu,timing only,6,7.90,,,,,,,same
+perception_static_cam_185933.mat,static,cam,YES,5,7.93,1.00,7.02,0.08,0,0,0,T=[50 10;80 40;70 -25;90 -60;120 -10] cm
+perception_static_cam_lidar_190040.mat,static,cam_lidar,YES,5,1.74,1.00,2.35,1.58,0,0,0,camera link dip during run; accuracy unaffected
+perception_static_cam_lidar_imu_190151.mat,static,cam_lidar_imu,YES,5,7.86,1.00,2.11,1.41,0,0,0,
+perception_static_cam_190320.mat,rotate (tag says static),cam,YES,5,7.92,,,,53,24,29,yaw span 57 deg; p95 yaw rate 14 deg/s; 3-8 tracks
+perception_static_cam_lidar_190426.mat,rotate (tag says static),cam_lidar,YES,5,7.92,,,,10,0,10,yaw span 37 deg; p95 10 deg/s; 5-6 tracks
+perception_static_cam_lidar_imu_190539.mat,rotate (tag says static),cam_lidar_imu,YES,5,7.94,,,,3,0,3,yaw span 52 deg; p95 16 deg/s; 4-6 tracks
+perception_static_cam_191420.mat,static repeat,cam,no,5,4.74,,,,,,,degraded link
+perception_static_cam_lidar_191526.mat,static repeat,cam_lidar,no,5,4.53,,,,,,,degraded link
+perception_static_cam_lidar_imu_191645.mat,static repeat,cam_lidar_imu,no,5,3.85,,,,,,,link stalls; no IMU messages
+perception_rotate_cam_192234.mat,rotate,cam,no,,0,,,,,,,no data received (link down)
+perception_rotate_cam_lidar_192348.mat,rotate,cam_lidar,no,,0,,,,,,,no data received (link down)
+perception_rotate_cam_lidar_imu_192501.mat,rotate,cam_lidar_imu,no,,0,,,,,,,no data received (link down)
+Processing times (8 valid runs; 3790 frames): YOLOX cone 37+-11 ms (med 34; p95 48); stop-sign 36+-9 ms; decode 5 ms; cycle 79+-19 ms (p95 93); image stamp->cone list med 148 ms (p95 196; max 560)

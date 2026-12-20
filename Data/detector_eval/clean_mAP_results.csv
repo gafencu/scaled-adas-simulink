@@ -1,0 +1,11 @@
+Eval_Clean_mAP (11 Dec 2026), COCO AP 0.50:0.95, threshold 0.5
+class,AP_all_463,AP_clean_411
+Blue_Cone,0.591,0.650
+Large_Orange_Cone,0.573,0.645
+Orange_Cone,0.690,0.695
+Unknown,0.113,0.084
+Yellow_Cone,0.576,0.627
+boundary_mean,0.583,0.639
+mAP_excl_Unknown,0.607,0.654
+mAP_all,0.508,0.540
+near-duplicates (thumbnail corr>0.99): 52 of 463

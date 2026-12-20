@@ -1,0 +1,9 @@
+test,run,stopped_at_sign,hold_s,resumed,stop_before_sign_m,final_gap_to_obstacle_m,stop_cause,approach_speed_mps,contact
+TSR+AEB,tsraeb_run2,yes,3.1,yes,0.14,0.17,AEB (0.25 m) + 8 cm coast,0.39,no
+TSR+AEB,tsraeb_run3,yes,3.1,yes,n/a,n/a,AEB on object entering corridor at 0.13 m; run ended with RC switch,n/a,no
+TSR+AEB,tsraeb_run4,yes,3.0,yes,0.18,0.35,ACC ramp below ESC start threshold,n/a,no
+TSR+AEB,tsraeb_run5,yes,3.0,yes,0.10,0.39,ACC ramp below ESC start threshold,0.36,no
+ACC,acc_run01,,,,,0.38,mean clearance while following 0.51 +- 0.18 m,,no
+ACC,acc_run02,,,,,0.13,mean clearance 0.49 +- 0.15 m,,no
+ACC,acc_run03,,,,,0.13,mean clearance 0.80 +- 0.34 m,,no
+ACC,acc_run04,,,,,0.35,mean clearance 0.45 +- 0.13 m,,no
